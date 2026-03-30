@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vusion (VU) — Analyse Boursière 30/03/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #04060f;
+    --surface: #080c18;
+    --surface2: #0d1226;
+    --border: #131a30;
+    --heading: #eef0ff;
+    --text: #b8bde0;
+    --sub: #6872a8;
+    --accent: #38bdf8;
+    --accent-dim: rgba(56,189,248,0.10);
+    --green: #34d399;
+    --red: #f87171;
+    --yellow: #fbbf24;
+    --orange: #fb923c;
+    --blue: #38bdf8;
+    --purple: #c084fc;
+    --indigo: #818cf8;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Exo 2', sans-serif; font-size: 15px; line-height: 1.65; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px 60px; }
+
+  /* HERO */
+  .hero { position: relative; padding: 52px 36px 40px; border-bottom: 1px solid var(--border); overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 80% 40%, rgba(56,189,248,0.07) 0%, transparent 70%); pointer-events: none; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 7px; background: var(--accent-dim); border: 1px solid rgba(56,189,248,0.3); border-radius: 20px; padding: 4px 14px; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; color: var(--accent); text-transform: uppercase; margin-bottom: 18px; }
+  .hero-badge::before { content: '◆'; font-size: 9px; }
+  .hero h1 { font-size: 2.8rem; font-weight: 700; color: var(--heading); letter-spacing: -.02em; line-height: 1.1; margin-bottom: 4px; }
+  .hero h1 span { color: var(--accent); }
+  .hero-ct { font-size: 13px; color: var(--sub); margin-bottom: 18px; padding: 6px 0; border-bottom: 1px solid var(--border); }
+  .hero-ct strong { color: var(--text); }
+  .hero-tagline { font-size: 1.05rem; color: var(--sub); font-style: italic; margin-bottom: 26px; max-width: 640px; }
+  .course-line { font-family: 'JetBrains Mono', monospace; font-size: 1.6rem; font-weight: 700; color: var(--heading); display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .course-line .up { font-size: 1rem; padding: 3px 10px; border-radius: 8px; background: rgba(52,211,153,0.12); color: var(--green); border: 1px solid rgba(52,211,153,0.2); }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 12.5px; color: var(--sub); }
+  .hero-meta strong { color: var(--text); font-weight: 600; }
+  .npc { font-size: 11px; color: #4a5080; font-style: italic; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+  /* SECTIONS */
+  section { margin-top: 40px; }
+  .section-title { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* ALERTS */
+  .alert { display: flex; align-items: flex-start; gap: 12px; padding: 14px 18px; border-radius: 10px; margin-bottom: 10px; border-left: 3px solid; font-size: 14px; }
+  .alert .icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+  .alert strong { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 3px; }
+  .ag { background: rgba(52,211,153,0.07); border-color: var(--green); color: #a7f3d0; }
+  .ag strong { color: var(--green); }
+  .aw { background: rgba(251,191,36,0.07); border-color: var(--yellow); color: #fde68a; }
+  .aw strong { color: var(--yellow); }
+  .ab { background: rgba(56,189,248,0.07); border-color: var(--blue); color: #bae6fd; }
+  .ab strong { color: var(--blue); }
+  .ar { background: rgba(248,113,113,0.07); border-color: var(--red); color: #fecaca; }
+  .ar strong { color: var(--red); }
+
+  /* KPI GRID */
+  .kg { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 14px 14px; }
+  .kl { font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--sub); margin-bottom: 6px; }
+  .kv { font-family: 'JetBrains Mono', monospace; font-size: 1.2rem; font-weight: 700; color: var(--heading); line-height: 1; }
+  .kd { font-size: 11px; margin-top: 5px; }
+  .kd.up { color: var(--green); }
+  .kd.down { color: var(--red); }
+  .kd.neu { color: var(--sub); }
+  .kd.warn { color: var(--yellow); }
+  .ks { font-size: 11px; color: var(--sub); margin-top: 3px; }
+
+  /* CARDS */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-top: 12px; }
+  .card h3 { font-size: 1rem; font-weight: 700; color: var(--heading); margin-bottom: 14px; }
+  .card p { color: #6872a8; line-height: 1.7; font-size: 14px; }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { background: var(--surface2); color: var(--sub); font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 9px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 10px 14px; border-bottom: 1px solid rgba(19,26,48,0.6); color: var(--text); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  .dt { margin-top: 12px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .dt td { color: #6872a8; font-size: 13.5px; }
+
+  /* RÉSULTATS CARDS */
+  .res-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+  .res-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-align: center; }
+  .res-card .rl { font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--sub); margin-bottom: 8px; }
+  .res-card .rv { font-family: 'JetBrains Mono', monospace; font-size: 1.3rem; font-weight: 700; color: var(--heading); }
+  .res-card .rg { font-size: 12px; margin-top: 4px; color: var(--green); }
+
+  /* TIMELINE */
+  .tl { position: relative; padding-left: 28px; margin-top: 12px; }
+  .tl::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .tli { position: relative; margin-bottom: 18px; }
+  .tli::before { content: ''; position: absolute; left: -24px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--border); border: 2px solid var(--bg); }
+  .tli.done::before { background: var(--green); }
+  .tli.bad::before { background: var(--red); }
+  .tli.key::before { background: var(--blue); }
+  .tli.now::before { background: var(--yellow); box-shadow: 0 0 8px rgba(251,191,36,0.5); }
+  .tli.next::before { background: var(--indigo); }
+  .tld { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 3px; }
+  .tld.done { color: var(--green); }
+  .tld.bad { color: var(--red); }
+  .tld.key { color: var(--blue); }
+  .tld.now { color: var(--yellow); }
+  .tld.next { color: var(--indigo); }
+  .tldesc { font-size: 13.5px; color: #6872a8; line-height: 1.55; }
+  .tldesc strong { color: var(--text); }
+
+  /* FIBONACCI */
+  .frow { display: grid; grid-template-columns: 110px 1fr 110px; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(19,26,48,0.5); }
+  .frow:last-child { border-bottom: none; }
+  .frow.cours { background: rgba(52,211,153,0.06); border-radius: 8px; padding: 10px 12px; margin: 2px -12px; border: 1px solid rgba(52,211,153,0.25); }
+  .frow.rachat { background: rgba(251,191,36,0.05); border-radius: 6px; padding: 8px 12px; margin: 1px -12px; border: 1px solid rgba(251,191,36,0.15); }
+  .flvl { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #6872a8; font-weight: 600; }
+  .frow.cours .flvl { color: var(--green); font-weight: 700; }
+  .frow.rachat .flvl { color: var(--yellow); }
+  .fbar-wrap { background: rgba(255,255,255,0.04); border-radius: 4px; height: 8px; }
+  .fbar { height: 8px; border-radius: 4px; background: rgba(56,189,248,0.2); }
+  .frow.cours .fbar { background: var(--green); }
+  .frow.rachat .fbar { background: rgba(251,191,36,0.4); }
+  .fprice { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; font-weight: 700; color: var(--text); text-align: right; }
+  .frow.cours .fprice { color: var(--green); font-size: 1.1rem; }
+  .frow.rachat .fprice { color: var(--yellow); }
+  .fib-header { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--sub); padding: 0 0 10px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+  .fib-note { margin-top: 14px; font-size: 12.5px; color: var(--sub); padding: 12px 16px; background: rgba(56,189,248,0.05); border-radius: 8px; border-left: 3px solid rgba(56,189,248,0.35); }
+
+  /* CONSENSUS */
+  .analysts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .analyst-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .aname { font-weight: 700; color: var(--heading); font-size: 14px; margin-bottom: 3px; }
+  .adate { font-size: 11px; color: var(--sub); margin-bottom: 10px; }
+  .atarget { font-family: 'JetBrains Mono', monospace; font-size: 1.5rem; font-weight: 700; color: var(--green); }
+  .arec { display: inline-block; padding: 2px 10px; border-radius: 20px; background: rgba(52,211,153,0.12); color: var(--green); border: 1px solid rgba(52,211,153,0.25); font-size: 11px; font-weight: 700; text-transform: uppercase; margin-top: 6px; letter-spacing: .04em; }
+  .arec.neu { background: rgba(107,114,142,0.15); color: var(--sub); border-color: rgba(107,114,142,0.25); }
+  .aupside { font-size: 11.5px; color: var(--sub); margin-top: 6px; }
+  .aupside span { color: var(--green); font-weight: 700; }
+  .cons-summary { background: rgba(56,189,248,0.06); border: 1px solid rgba(56,189,248,0.2); border-radius: 10px; padding: 18px 20px; margin-top: 14px; display: flex; align-items: center; gap: 20px; }
+  .cons-summary .big { font-family: 'JetBrains Mono', monospace; font-size: 2rem; font-weight: 700; color: var(--blue); flex-shrink: 0; }
+  .cons-summary .det { font-size: 13.5px; color: #6872a8; }
+  .cons-summary .det strong { color: var(--heading); display: block; margin-bottom: 3px; }
+
+  /* PERSPECTIVES */
+  .pg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+  .pc { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+  .pc h4 { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 4px; }
+  .pc h4.ct { color: var(--green); }
+  .pc h4.mt { color: var(--blue); }
+  .pc h4.lt { color: var(--indigo); }
+  .pc .horizon { font-size: 10.5px; color: var(--sub); margin-bottom: 12px; }
+  .pc ul { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .pc ul li { font-size: 13px; color: #6872a8; padding-left: 14px; position: relative; }
+  .pc ul li::before { content: '›'; position: absolute; left: 0; font-weight: 700; color: var(--accent); }
+
+  /* VERDICT */
+  .verdict { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; margin-top: 12px; position: relative; overflow: hidden; }
+  .verdict::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--blue), var(--green)); }
+  .verdict h3 { font-size: 1rem; font-weight: 700; color: var(--heading); margin-bottom: 12px; }
+  .verdict p { font-size: 14px; color: #6872a8; line-height: 1.75; margin-bottom: 12px; }
+  .conclu { background: rgba(251,191,36,0.07); border: 1px solid rgba(251,191,36,0.2); border-radius: 10px; padding: 16px 20px; margin-top: 18px; font-size: 13.5px; color: #fde68a; line-height: 1.7; }
+  .conclu .clabel { color: var(--yellow); display: block; margin-bottom: 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; }
+  .conclu .cline { display: block; color: var(--heading); margin-bottom: 6px; font-size: 14px; }
+
+  /* SCORE */
+  .score-wrap { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+  .score-badge { width: 70px; height: 70px; border-radius: 50%; border: 3px solid var(--blue); display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(56,189,248,0.08); flex-shrink: 0; }
+  .score-badge .sn { font-family: 'JetBrains Mono', monospace; font-size: 1.6rem; font-weight: 700; color: var(--blue); line-height: 1; }
+  .score-badge .sl { font-size: 9px; color: var(--sub); text-transform: uppercase; letter-spacing: .06em; }
+  .score-desc { font-size: 13.5px; color: var(--sub); }
+  .score-desc strong { color: var(--heading); display: block; font-size: 1rem; margin-bottom: 3px; }
+
+  /* MISC */
+  .tag { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .tag-green { background: rgba(52,211,153,0.12); color: var(--green); }
+  .tag-yellow { background: rgba(251,191,36,0.12); color: var(--yellow); }
+  .tag-blue { background: rgba(56,189,248,0.12); color: var(--blue); }
+  .tag-red { background: rgba(248,113,113,0.12); color: var(--red); }
+  .tag-indigo { background: rgba(129,140,248,0.12); color: var(--indigo); }
+
+  /* VAD BADGE */
+  .vad-box { background: rgba(248,113,113,0.07); border: 1px solid rgba(248,113,113,0.2); border-radius: 10px; padding: 16px 20px; margin-top: 12px; font-size: 13.5px; color: #fecaca; line-height: 1.65; }
+  .vad-box strong { color: var(--red); display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+
+  footer { background: var(--surface); border-top: 1px solid var(--border); margin-top: 50px; padding: 20px; font-size: 11.5px; color: #4a5080; line-height: 1.6; }
+  @media (max-width: 700px) {
+    .hero h1 { font-size: 2rem; }
+    .kg { grid-template-columns: repeat(2, 1fr); }
+    .pg { grid-template-columns: 1fr; }
+    .analysts-grid { grid-template-columns: 1fr; }
+    .res-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge">Tech · IoT Commerce · SBF 120</div>
+    <h1>Vusi<span>on</span></h1>
+    <p class="hero-ct">Analyse CT / MT / LT — <strong>30/03/2026 17h45</strong></p>
+    <p class="hero-tagline">Ex-VusionGroup — Leader mondial de la digitalisation du commerce physique par l'IA. Rebond +7,94% grâce à Walmart Mexico. RSI en survente franche : le titre a chuté de −60% depuis son ATH de juin 2025</p>
+    <div class="course-line">
+      <span>109,40 €</span>
+      <span class="up">▲ +7,94 %</span>
+      <span style="font-size:.9rem;color:var(--sub);font-family:'Exo 2',sans-serif;font-weight:400">VU · Euronext Paris · SBF 120</span>
+    </div>
+    <div class="hero-meta">
+      <span>📅 <strong>30 mars 2026 — 17h45 CET</strong> (Trading at last)</span>
+      <span>🏙️ <strong>Nanterre, France</strong> — fondé 1992</span>
+      <span>🔬 <strong>ISIN</strong> FR0010282822</span>
+      <span>📊 <strong>RSI(14)</strong> 27,71 ⚠️ · <strong>MACD ZéroLag</strong> −27,867</span>
+      <span>💹 <strong>ATH</strong> 278 € (juin 2025) · <strong>−60%</strong> depuis</span>
+    </div>
+    <p class="npc">⚠️ NPC — Analyse personnelle réalisée à titre informatif uniquement. Pas un conseil en investissement. DYOR avant toute décision. Cours Trading at last (ProRealTime).</p>
+  </header>
+
+  <!-- ALERTE PRINCIPALE -->
+  <section>
+    <div class="section-title">News du jour — Catalyseur du rebond +7,94%</div>
+    <div class="alert ag">
+      <span class="icon">🛒</span>
+      <div>
+        <strong>Walmart Mexico étend son partenariat avec Vusion — 1,7 M étiquettes + EdgeSense (30/03/2026, 8h00)</strong>
+        Walmart de México y Centroamérica (premier distributeur du Mexique, entité cotée séparément) élargit sa collaboration : <strong>tous les magasins Walmart Express équipés de la plateforme EdgeSense d'ici fin 2026</strong> (+1,7 M étiquettes électroniques + 180 000 rails intelligents EdgeSense), puis déploiement aux Walmart Supercenters. Premier déploiement à grande échelle d'EdgeSense en Amérique latine. Cette annonce répond directement à la critique principale du marché : la dépendance à Walmart USA. <em>«&nbsp;Le marché reprochait à Vusion d'être trop dépendant de Walmart États-Unis. En signant avec Walmart Mexico, Vusion prouve que son modèle est exportable.&nbsp;»</em>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALERTES -->
+  <section>
+    <div class="section-title">Alertes</div>
+
+    <div class="alert ar">
+      <span class="icon">📉</span>
+      <div>
+        <strong>RSI 27,71 — survente franche : −60% depuis l'ATH, VAD importantes en cours</strong>
+        Le titre a chuté de <strong>278 € (ATH juin 2025) à 101 €</strong> au plus bas la semaine passée, soit −63,7%. La descente a été amplifiée par des positions vendeuses à découvert importantes (signalées par le PDG Thierry Gadou et plusieurs analystes). Le rebond de +7,94% ce jour reste modeste par rapport à l'amplitude de la correction. Le RSI à 27,71 signale une survente technique franche — historiquement, ce niveau chez Vusion a précédé des rebonds significatifs.
+      </div>
+    </div>
+
+    <div class="alert ab">
+      <span class="icon">📊</span>
+      <div>
+        <strong>Résultats 2025 solides publiés le 26/02/2026 — CA +51%, RN ajusté +85%, trésorerie 439 M€</strong>
+        CA ajusté 1 527 M€ (+51%), EBITDA ajusté 277 M€ (+73%), RN ajusté 99 M€ (+85%), FCF 56 M€, trésorerie nette 439 M€. Programme de rachat d'actions de 30 M€ lancé en mars 2026. Dividende 0,90 €/action (+50% vs 0,60 € en 2024). Les fondamentaux sont objectivement excellents — la chute boursière traduit une crise de confiance sur la visibilité 2027, pas une dégradation opérationnelle.
+      </div>
+    </div>
+
+    <div class="alert aw">
+      <span class="icon">⚠️</span>
+      <div>
+        <strong>Risque "trou de croissance" 2027 — le cœur de l'inquiétude du marché</strong>
+        Le marché anticipe un ralentissement post-Walmart USA en 2027, une fois le déploiement américain mature. Exane BNP Paribas a dégradé à "Neutre" (objectif 210 €) en janvier 2026, déclenchant une accélération de la chute. La guidance 2026 (+15-20% CA ajusté) est solide mais les investisseurs se demandent si Vusion peut recréer le même profil de croissance post-2026. Le rebond de la thèse dépend de l'accumulation de nouveaux contrats majeurs — dont Walmart Mexico est le premier signal.
+      </div>
+    </div>
+
+    <div class="alert ag">
+      <span class="icon">🤝</span>
+      <div>
+        <strong>Partenariat Carrefour signé le 18/02/2026 — digitalisation tous hypers/supermarchés France d'ici 2030</strong>
+        Accord stratégique avec Carrefour pour digitaliser l'ensemble de ses hypermarchés et supermarchés en France d'ici 2030. Vusion reprend ainsi un client de son concurrent Pricer — validation de la compétitivité de sa technologie en Europe. Bien que moins significatif financièrement que Walmart US, ce contrat ouvre le déploiement massif en France et signale la diversification géographique.
+      </div>
+    </div>
+  </section>
+
+  <!-- KPI GRID -->
+  <section>
+    <div class="section-title">KPIs Clés — Sources Vérifiées</div>
+    <div class="kg">
+      <div class="kpi">
+        <div class="kl">Cours (Tal)</div>
+        <div class="kv">109,40 €</div>
+        <div class="kd up">▲ +7,94 % séance</div>
+        <div class="ks">PRT 17:29 — Trading at last</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">RSI (14)</div>
+        <div class="kv">27,71</div>
+        <div class="kd warn">⚡ Survente franche</div>
+        <div class="ks">Lu sur graphique PRT</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">MACD ZéroLag</div>
+        <div class="kv">−27,87</div>
+        <div class="kd down">▼ Très négatif</div>
+        <div class="ks">Lu sur graphique PRT</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">52 semaines</div>
+        <div class="kv">−50%</div>
+        <div class="kd down">278 → 100 €</div>
+        <div class="ks">Source : Investing.com</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">CA 2025 ajusté</div>
+        <div class="kv">1 527 M€</div>
+        <div class="kd up">▲ +51% vs 2024</div>
+        <div class="ks">Communiqué 26/02/2026</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">EBITDA 2025 aj.</div>
+        <div class="kv">277 M€</div>
+        <div class="kd up">▲ +73% · Marge 18,2%</div>
+        <div class="ks">Communiqué 26/02/2026</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">RN ajusté 2025</div>
+        <div class="kv">99 M€</div>
+        <div class="kd up">▲ +85%</div>
+        <div class="ks">Communiqué 26/02/2026</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">Trésorerie nette</div>
+        <div class="kv">439 M€</div>
+        <div class="kd up">▲ Solide</div>
+        <div class="ks">Fin 2025</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">Dividende 2025</div>
+        <div class="kv">0,90 €</div>
+        <div class="kd up">▲ vs 0,60 € en 2024</div>
+        <div class="ks">Proposition AGM 4 juin</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">Guidance CA 2026</div>
+        <div class="kv">+15-20%</div>
+        <div class="kd up">À taux constants</div>
+        <div class="ks">Communiqué 26/02/2026</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">Fib. 23,6%</div>
+        <div class="kv">115,95 €</div>
+        <div class="kd warn">Résistance +6%</div>
+        <div class="ks">Lu sur graphique PRT</div>
+      </div>
+      <div class="kpi">
+        <div class="kl">Prochain RDV</div>
+        <div class="kv">21 Avr.</div>
+        <div class="kd next" style="color:var(--indigo)">CA T1 2026</div>
+        <div class="ks">Dans 22 jours</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RÉSULTATS 2025 -->
+  <section>
+    <div class="section-title">Résultats Annuels 2025 — Publiés le 26/02/2026</div>
+    <div class="res-grid">
+      <div class="res-card">
+        <div class="rl">CA ajusté</div>
+        <div class="rv">1 527 M€</div>
+        <div class="rg">▲ +51% vs 2024</div>
+      </div>
+      <div class="res-card">
+        <div class="rl">EBITDA ajusté</div>
+        <div class="rv">277 M€</div>
+        <div class="rg">▲ +73% · 18,2% marge</div>
+      </div>
+      <div class="res-card">
+        <div class="rl">Résultat net ajusté</div>
+        <div class="rv">99 M€</div>
+        <div class="rg">▲ +85%</div>
+      </div>
+      <div class="res-card">
+        <div class="rl">Tréso. nette</div>
+        <div class="rv">439 M€</div>
+        <div class="rg">FCF 56 M€</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>📋 Données financières clés 2025 (communiqué 26/02/2026)</h3>
+      <div class="dt" style="margin-top:0;border:none">
+        <table>
+          <tbody>
+            <tr><td style="color:var(--sub);width:280px">CA IFRS 2025</td><td style="font-family:'JetBrains Mono',mono;color:var(--heading)">1 468 M€ (+54% vs 2024)</td></tr>
+            <tr><td style="color:var(--sub)">CA ajusté 2025 (avant retraitements IFRS Walmart)</td><td style="font-family:'JetBrains Mono',mono;color:var(--heading);font-weight:700">1 527 M€ (+51%)</td></tr>
+            <tr><td style="color:var(--sub)">EBITDA IFRS 2025</td><td style="font-family:'JetBrains Mono',mono">223 M€ (+113% vs 2024)</td></tr>
+            <tr><td style="color:var(--sub)">EBITDA ajusté 2025</td><td style="font-family:'JetBrains Mono',mono;color:var(--green);font-weight:700">277 M€ (+73%) — marge 18,2%</td></tr>
+            <tr><td style="color:var(--sub)">Résultat net IFRS 2025</td><td style="font-family:'JetBrains Mono',mono;color:var(--green)">84 M€ (vs −29 M€ en 2024)</td></tr>
+            <tr><td style="color:var(--sub)">Résultat net ajusté 2025</td><td style="font-family:'JetBrains Mono',mono;color:var(--green)">99 M€ (+85%)</td></tr>
+            <tr><td style="color:var(--sub)">Free Cash-Flow</td><td style="font-family:'JetBrains Mono',mono">56 M€</td></tr>
+            <tr><td style="color:var(--sub)">Trésorerie nette</td><td style="font-family:'JetBrains Mono',mono;color:var(--green);font-weight:700">439 M€ (+46 M€ vs fin 2024)</td></tr>
+            <tr><td style="color:var(--sub)">Dividende proposé</td><td style="font-family:'JetBrains Mono',mono;color:var(--green)">0,90 €/action (+50% vs 0,60 €)</td></tr>
+            <tr><td style="color:var(--sub)">Programme rachat d'actions</td><td style="color:var(--blue);font-weight:700">30 M€ — lancé mars 2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h3>🎯 Guidance 2026 (communiqué 26/02/2026)</h3>
+      <div class="dt" style="margin-top:0;border:none">
+        <table>
+          <tbody>
+            <tr><td style="color:var(--sub);width:280px">Croissance CA ajusté 2026</td><td style="color:var(--green);font-weight:700">+15 % à +20 % à taux de change et droits de douane constants</td></tr>
+            <tr><td style="color:var(--sub)">VAS (logiciels, services, solutions) 2026</td><td style="color:var(--green);font-weight:700">+40% vs 2025</td></tr>
+            <tr><td style="color:var(--sub)">Marge EBITDA ajusté 2026</td><td style="color:var(--green)">En hausse de +100 bps vs 2025 (soit ~19,2%)</td></tr>
+            <tr><td style="color:var(--sub)">Prise de commandes 2025</td><td style="font-family:'JetBrains Mono',mono">1,7 Mds€ (+5% vs 2024)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTEXTE DE LA CHUTE -->
+  <section>
+    <div class="section-title">Contexte de la Chute — Pourquoi −60% depuis l'ATH ?</div>
+    <div class="card">
+      <h3>📉 Chronologie de la correction (juin 2025 → mars 2026)</h3>
+      <p style="margin-bottom:14px">La correction de Vusion illustre un phénomène classique en bourse : une valeur de croissance surachetée qui paye le prix de la désillusion sur la visibilité à long terme, amplifiée par des positions vendeuses à découvert massives. Les fondamentaux ne se sont pas dégradés — c'est la visibilité 2027 qui a été remise en question.</p>
+      <div class="dt" style="margin-top:0;border:none">
+        <table>
+          <tbody>
+            <tr><td style="color:var(--sub);width:200px">ATH atteint</td><td>278 € — 27 juin 2025</td></tr>
+            <tr><td style="color:var(--sub)">Déclencheur #1</td><td style="color:var(--red)">Cession Walmart de 650 000 actions par placement privé accéléré avec décote — signale une réduction d'exposition</td></tr>
+            <tr><td style="color:var(--sub)">Déclencheur #2</td><td style="color:var(--red)">13 janv. 2026 : Exane BNP Paribas dégrade à "Neutre" (vs surperformance) obj. réduit à 210 € → "trou de croissance" post-Walmart 2027</td></tr>
+            <tr><td style="color:var(--sub)">Amplificateur</td><td style="color:var(--red)">Positions VAD (vendeurs à découvert) massives — signalées par le PDG et confirmées par plusieurs analystes</td></tr>
+            <tr><td style="color:var(--sub)">Contrats mais pas d'effet</td><td>Carrefour France (fév. 2026) : jugé insuffisant pour compenser la base Walmart US</td></tr>
+            <tr><td style="color:var(--sub)">Rebond #1</td><td style="color:var(--green)">3 mars 2026 : rachat d'actions 30 M€ → +5% en séance, puis ré-effacement</td></tr>
+            <tr><td style="color:var(--sub)">Plus bas récent</td><td>~100 € (semaine du 27 mars 2026)</td></tr>
+            <tr><td style="color:var(--sub)">Rebond #2</td><td style="color:var(--green)">30 mars 2026 : Walmart Mexico → +7,94% aujourd'hui</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="vad-box">
+      <strong>⚠️ Ventes à découvert (VAD) — risque de short squeeze</strong>
+      La présence de positions vendeuses à découvert importantes a été confirmée par le PDG Thierry Gadou lui-même lors d'une intervention le 2 mars 2026 ("La Bourse est déconnectée de notre performance !"). Ce contexte de VAD massif crée deux scénarios opposés : (1) si les bonnes nouvelles s'accumulent (contrats, résultats), les shorts doivent se couvrir → short squeeze potentiel amplifiant la hausse, ou (2) si le momentum reste baissier, les VAD continuent de peser.
+    </div>
+  </section>
+
+  <!-- CHRONOLOGIE -->
+  <section>
+    <div class="section-title">Chronologie des Événements Clés</div>
+    <div class="tl">
+
+      <div class="tli done">
+        <div class="tld done">✓ Oct. 2025 — T3 CA +59%, Morrisons UK (497 supermarchés, 10,8M étiquettes)</div>
+        <div class="tldesc">Trimestre de forte croissance. Signature avec Morrisons (5ème distributeur UK) : numérisation de 497 supermarchés. Le titre cote encore autour de 200-250 €.</div>
+      </div>
+
+      <div class="tli bad">
+        <div class="tld bad">✗ Janv. 2026 — Dégradation Exane BNP Paribas → Neutre, 210 € : déclencheur de la chute</div>
+        <div class="tldesc">Exane pointe le risque de "trou de croissance" en 2027 post-Walmart US. Dégradation de "surperformance" à "neutre". Le titre perd 30% en 6 séances. Positions VAD se renforcent.</div>
+      </div>
+
+      <div class="tli done">
+        <div class="tld done">✓ Jan. 2026 — Vusion rebaptisé Vusion S.A. (ex-VusionGroup SA)</div>
+        <div class="tldesc">Simplification du nom commercial. La société se repositionne sur sa plateforme VUSION intégrée plutôt que sur les seules étiquettes électroniques.</div>
+      </div>
+
+      <div class="tli done">
+        <div class="tld done">✓ 18 Fév. 2026 — Partenariat Carrefour France (tous hypers/supers d'ici 2030)</div>
+        <div class="tldesc">Accord stratégique majeur pour la France — Vusion reprend un client de Pricer. Jugé positivement mais insuffisant pour compenser les craintes 2027. Le titre chute encore −14% le même jour.</div>
+      </div>
+
+      <div class="tli done">
+        <div class="tld done">✓ 26 Fév. 2026 — Résultats 2025 : CA 1 527 M€, RN ajusté 99 M€, tréso 439 M€</div>
+        <div class="tldesc">Résultats en ligne avec les attentes. Guidance 2026 solide : +15-20%. Lancement rachat 30 M€. Le marché avait déjà intégré les bons chiffres — pas de hausse significative.</div>
+      </div>
+
+      <div class="tli done">
+        <div class="tld done">✓ Mars 2026 — Programme rachat d'actions 30 M€ lancé</div>
+        <div class="tldesc">+5% le jour de l'annonce mais sans effet durable. Le PDG déclare : "La Bourse est déconnectée de notre performance !"</div>
+      </div>
+
+      <div class="tli key">
+        <div class="tld key">★ 30 Mars 2026 — Walmart Mexico : EdgeSense dans tous les Express d'ici fin 2026</div>
+        <div class="tldesc"><strong>1,7 M étiquettes + 180 000 rails EdgeSense</strong> dans tous les Walmart Express Mexico. Extension prévue aux Supercenters. Premier déploiement à grande échelle d'EdgeSense en Amérique latine. Répond à la principale critique : la diversification au-delà de Walmart USA est en cours. <strong>+7,94% en séance aujourd'hui.</strong></div>
+      </div>
+
+      <div class="tli now">
+        <div class="tld now">▶ AUJOURD'HUI — 30 mars 2026, 17h45 — 109,40 € (+7,94%)</div>
+        <div class="tldesc">RSI 27,71 en survente. MACD −27,87. Cours entre 0% et 23,6% Fib. Rebond sur Walmart Mexico — à confirmer. La résistance immédiate est à <strong>115,95 € (23,6% Fib)</strong>.</div>
+      </div>
+
+      <div class="tli next">
+        <div class="tld next">→ 21 Avr. 2026 — CA T1 2026 (dans 22 jours)</div>
+        <div class="tldesc">Prochaine publication financière. Catalyseur clé pour mesurer la trajectoire réelle de 2026. Un T1 conforme à la guidance (+15-20%) devrait soutenir un rebond vers le 23,6% Fibonacci.</div>
+      </div>
+
+      <div class="tli next">
+        <div class="tld next">→ 4 Juin 2026 — AGM + vote dividende 0,90 €</div>
+        <div class="tldesc">Assemblée Générale Mixte. Vote du dividende 0,90 € (+50% vs 2024). Prochain point de communication avec les actionnaires.</div>
+      </div>
+
+      <div class="tli next">
+        <div class="tld next">→ 30 Juil. 2026 — Résultats semestriels 2026</div>
+        <div class="tldesc">Publication des résultats S1 2026. Étape clé pour valider ou invalider la guidance annuelle. Si VAS +40% confirmé, signal de diversification vers les revenus récurrents.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FIBONACCI -->
+  <section>
+    <div class="section-title">Analyse Technique — Fibonacci</div>
+    <div class="card">
+      <h3>Fibonacci tracé ProRealTime 1S — Plancher 65,74 € (0%) → ATH 278 € (100%)</h3>
+      <p style="margin-bottom:16px">Vérification mathématique : amplitude = 278 − 65,74 = 212,26 €. 23,6% = 65,74 + 50,09 = <strong>115,83 €</strong> ✓ (PRT indique 115,95 — différence de 0,1% due à l'arrondi des mèches). 61,8% = 65,74 + 131,18 = <strong>196,92 €</strong> ✓ (PRT : 197,22). Tous les niveaux sont cohérents avec le graphique PRT.</p>
+
+      <div>
+        <div class="fib-header">
+          <span>Niveau Fibonacci</span>
+          <span>Barre proportionnelle</span>
+          <span>Prix (lu sur PRT)</span>
+        </div>
+
+        <div class="frow">
+          <div class="flvl" style="color:var(--red)">100% — ATH</div>
+          <div class="fbar-wrap"><div class="fbar" style="width:100%;background:rgba(248,113,113,0.3)"></div></div>
+          <div class="fprice" style="color:var(--red)">278 € (juin 2025)</div>
+        </div>
+
+        <div class="frow">
+          <div class="flvl" style="color:var(--indigo)">61,8% — Golden</div>
+          <div class="fbar-wrap"><div class="fbar" style="width:61.8%;background:var(--indigo)"></div></div>
+          <div class="fprice" style="color:var(--indigo)">197,22 €</div>
+        </div>
+
+        <div class="frow">
+          <div class="flvl">50% — Médiane</div>
+          <div class="fbar-wrap"><div class="fbar" style="width:50%"></div></div>
+          <div class="fprice">172,12 €</div>
+        </div>
+
+        <div class="frow">
+          <div class="flvl">38,2%</div>
+          <div class="fbar-wrap"><div class="fbar" style="width:38.2%"></div></div>
+          <div class="fprice">147,01 €</div>
+        </div>
+
+        <div class="frow rachat">
+          <div class="flvl">Rachat actions</div>
+          <div class="fbar-wrap"><div class="fbar" style="width:26.5%"></div></div>
+          <div class="fprice">~100-115 €</div>
+        </div>
+
+        <div class="frow">
+          <div class="flvl">23,6% — Résistance</div>
+          <div class="fbar-wrap"><div class="fbar" style="width:23.6%;background:rgba(251,191,36,0.4)"></div></div>
+          <div class="fprice" style="color:var(--yellow)">115,95 €</div>
+        </div>
+
+        <div class="frow cours">
+          <div class="flvl">↑ Cours actuel</div>
+          <div class="fbar-wrap"><div class="fbar" style="width:20.6%"></div></div>
+          <div class="fprice">109,40 € ←</div>
+        </div>
+
+        <div class="frow">
+          <div class="flvl">0% — Plancher</div>
+          <div class="fbar-wrap"><div class="fbar" style="width:2%"></div></div>
+          <div class="fprice">65,74 €</div>
+        </div>
+      </div>
+
+      <div class="fib-note">
+        <strong style="color:var(--blue)">Lecture technique :</strong> À 109,40 €, le cours se situe <strong>sous le premier Fibonacci (23,6% = 115,95 €)</strong> — zone structurellement basse. Le rebond du jour ramène vers ce premier niveau de résistance. Si le 23,6% est franchi, la séquence haussière vise : 147 € (38,2%) → 172 € (50%) → 197 € (Golden Ratio). Le programme de rachat d'actions (30 M€) est actif dans la zone 100-115 €, ce qui constitue un plancher technique supplémentaire. La survente du RSI (27,71) indique que le gros de la pression vendeuse est peut-être absorbé.
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSENSUS -->
+  <section>
+    <div class="section-title">Couverture Analystes — État au 30/03/2026</div>
+    <div class="analysts-grid">
+
+      <div class="analyst-card">
+        <div class="aname">Berenberg</div>
+        <div class="adate">Abaissé à 250 € en mars 2026</div>
+        <div class="atarget">250 €</div>
+        <div class="arec">Achat</div>
+        <div class="aupside">Upside vs cours : <span>+129 %</span></div>
+      </div>
+
+      <div class="analyst-card">
+        <div class="aname">Exane BNP Paribas</div>
+        <div class="adate">Dégradé janv. 2026 (ex-surperf.)</div>
+        <div class="atarget">210 €</div>
+        <div class="arec neu">Neutre</div>
+        <div class="aupside">Upside vs cours : <span>+92 %</span></div>
+      </div>
+
+      <div class="analyst-card">
+        <div class="aname">Euroland Corporate</div>
+        <div class="adate">Réitéré fév. 2026 — post-résultats</div>
+        <div class="atarget">250 €</div>
+        <div class="arec">Achat</div>
+        <div class="aupside">Upside vs cours : <span>+129 %</span></div>
+      </div>
+
+    </div>
+
+    <div class="cons-summary">
+      <div class="big">+138 %</div>
+      <div class="det">
+        <strong>Upside médian consensus 8 analystes — Achat Fort (Investing.com, 30/03/2026)</strong>
+        Selon Investing.com : 8 analystes, 6 recommandations Achat, 2 Conserver, 0 Vendre. Objectif moyen : 259,75 € (min 210 €, max 290 €). L'objectif affiché sur Boursorama au 20/03 est de 237,67 € (5 analystes FactSet). Cabinets couvrant la valeur : Berenberg, Bernstein Research, Euroland Corporate, Gilbert Dupont, Oddo BHF, Portzamparc, Stifel Nicolaus.
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSPECTIVES -->
+  <section>
+    <div class="section-title">Perspectives Court / Moyen / Long Terme</div>
+    <div class="pg">
+      <div class="pc">
+        <h4 class="ct">Court Terme</h4>
+        <div class="horizon">Horizon 1–4 semaines</div>
+        <ul>
+          <li>RSI 27,71 : survente — rebond probable</li>
+          <li>Résistance immédiate : 115,95 € (23,6% Fib)</li>
+          <li>Programme rachat 30 M€ actif en zone 100-115 €</li>
+          <li>CA T1 dans 22 jours : catalyseur majeur</li>
+          <li>MACD −27,87 : momentum encore négatif</li>
+          <li>⚠️ VAD importantes — volatilité maintenue</li>
+        </ul>
+      </div>
+      <div class="pc">
+        <h4 class="mt">Moyen Terme</h4>
+        <div class="horizon">Horizon 1–4 mois</div>
+        <ul>
+          <li>21 avril : CA T1 2026 — validera guidance +15-20%</li>
+          <li>Déploiements Walmart Mexico d'ici fin 2026</li>
+          <li>Carrefour France : déploiements progressifs</li>
+          <li>VAS +40% → montée en puissance revenus récurrents</li>
+          <li>4 juin : AGM + dividende 0,90 € (rendement ~0,8%)</li>
+          <li>⚠️ Risque change EUR/USD sur CA USA</li>
+        </ul>
+      </div>
+      <div class="pc">
+        <h4 class="lt">Long Terme</h4>
+        <div class="horizon">Horizon 6 mois – 2 ans</div>
+        <ul>
+          <li>Objectif 2030 : marché mondial ESL inexploité à 90%</li>
+          <li>Walmart Mexico → modèle Amérique latine à dupliquer</li>
+          <li>Concurrence Hanshow (Chine) : pression sur CA Asie</li>
+          <li>Consensus analystes : 210-290 € (+92% à +165%)</li>
+          <li>⚠️ Risque "trou 2027" si nouveaux contrats insuffisants</li>
+          <li>Platform VAS = moteur de marges futures</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERDICT -->
+  <section>
+    <div class="section-title">Mon Avis Personnel</div>
+    <div class="verdict">
+
+      <div class="score-wrap">
+        <div class="score-badge">
+          <div class="sn">7,5</div>
+          <div class="sl">/10</div>
+        </div>
+        <div class="score-desc">
+          <strong>Dossier fondamental solide massacré par les shorts — opportunité de rebond CT/MT réelle</strong>
+          La déconnexion entre la performance opérationnelle (CA +51%, tréso 439 M€) et la valorisation (cap ~1,84 Mds€) est frappante. Le risque 2027 est réel mais peut-être surestimé vu les annonces de contrats.
+        </div>
+      </div>
+
+      <h3>Arguments pour :</h3>
+      <p>Le paradoxe Vusion est saisissant : une société qui affiche un CA +51%, un EBITDA +73%, un résultat net ajusté +85%, une trésorerie nette de 439 M€ et un FCF positif de 56 M€ se retrouve valorisée à seulement ~1,84 Mds€ — soit 1,2× son CA 2025. Le consensus de 8 analystes unanimement positifs (6 Achat, 2 Conserver, 0 Vendre) avec un objectif moyen de 259 € signale une décote fondamentale majeure. Le RSI à 27,71 est en survente franche — ce niveau a historiquement précédé des rebonds significatifs. Le programme de rachat de 30 M€ actif sous 115 € constitue un plancher technique. L'annonce Walmart Mexico ce matin valide la thèse de diversification géographique — et si Walmart Mexico est suivi de Walmart Inde, Walmart Royaume-Uni (Asda) ou Walmart Canada, le "trou de croissance" 2027 disparaît. La plateforme VAS (logiciels/services) en hausse de +40% attendue en 2026 construit des revenus récurrents qui améliorent mécaniquement la visibilité.</p>
+
+      <h3 style="margin-top:14px">Arguments contre :</h3>
+      <p>La peur du "trou de croissance" post-Walmart USA n'est pas irrationnelle — le contrat Walmart US représentait une part massive du CA et sa maturation va créer un effet de base difficile en 2027. Exane BNP Paribas, analyste sérieux, a bien documenté ce risque. La concurrence de Hanshow (Chine) sur le marché asiatique grignote les positions de Vusion en Asie (−30% en Chine vs +30% pour Hanshow). Le MACD à −27,87 indique que le momentum baissier reste dominant à court terme — le rebond du jour sur Walmart Mexico doit être confirmé sur plusieurs séances. Les droits de douane américains sur les produits électroniques (dont les étiquettes) peuvent peser sur les marges. Enfin, le principal actionnaire Walmart US a cédé 650 000 actions par placement accéléré — signal ambigu sur ses intentions.</p>
+
+      <div class="conclu">
+        <span class="clabel">⚡ Niveaux Techniques & Catalyseurs à Surveiller</span>
+        <span class="cline">SUPPORTS : 100 € (psychologique + programme rachat) · 65,74 € (0% Fib — plancher absolu)</span>
+        <span class="cline">RÉSISTANCES : 115,95 € (23,6% Fib — à franchir pour valider retournement CT) · 147 € (38,2%) · 172 € (50%) · 197 € (Golden Ratio)</span>
+        <span style="color:#fde68a">
+          ✅ Catalyseur CT : CA T1 2026 le <strong style="color:var(--yellow)">21 avril 2026</strong> — si conforme à +15-20%, retour vers 115-147 € envisageable.<br>
+          ✅ Catalyseur MT : annonces déploiements 2026 (PDG a promis "d'importantes annonces tout au long de l'année")<br>
+          🔴 Signal d'alerte : retour sous 100 € = remise en cause du plancher et possible accélération baissière.<br>
+          ⚡ Short squeeze potentiel : si le CA T1 est fort + nouvelles annonces contrats → couverture des shorts = hausse amplifiée.
+        </span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="max-width:980px;margin:0 auto;padding:0 20px">
+    <strong style="color:#6872a8;font-size:12px">Sources documentées et vérifiées :</strong><br>
+    Graphique ProRealTime 1S VU (30/03/2026 17:29, Trading at last) · Page Boursorama VU (30/03/2026) · Contrat Walmart Mexico — communiqué officiel Vusion (actusnews.com, 30/03/2026 8h00) · Résultats annuels 2025 : CA 1 527 M€ adj., EBITDA 277 M€, RN 99 M€, tréso 439 M€ (actusnews.com, 26/02/2026) · Guidance 2026 +15-20%, VAS +40% (communiqué 26/02/2026) · Programme rachat 30 M€ (Boursorama, mars 2026) · Partenariat Carrefour France d'ici 2030 (ideal-investisseur.fr, 18/02/2026) · Dégradation Exane BNP Paribas → Neutre 210 € (BFM Bourse, janv. 2026) · Berenberg Achat 250 € (Boursorama, mars 2026) · Investing.com : 8 analystes, Achat Fort, obj. moy. 259,75 € (30/03/2026) · TradingView : obj. moy. analystes 138-260 € · Yahoo Finance : ATH 278 € (27/06/2025) · Range 52S 100,20-278,00 €
+    <br><br>
+    <span style="color:#3a4060">Analyse réalisée le <strong style="color:#4a5080">30 mars 2026 à 17h45</strong> · NPC — Pas un conseil en investissement · DYOR · Performances passées ne préjugent pas des performances futures.</span>
+  </div>
+</footer>
+
+</body>
+</html>
